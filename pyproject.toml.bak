@@ -1,0 +1,88 @@
+[build-system]
+requires = [project]
+name = "audio-arrange"
+dynamic = [
+    { name = "Trollfabriken AITrix AB", email = "dev@trollfabriken.se" },
+]
+keywords = ["audio", "mixing", "timeline", "podcast", "numpy", "soundfile"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Sound/Audio :: Mixers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "soundfile>=0.12",
+    "pydantic>=2.5",
+    'tomli>=2.0; python_version < "3.11"',
+]
+
+[project.optional-dependencies]
+mp3 = ["pedalboard>=0.9", "pyloudnorm>=0.1.1", "voice-duck>=0.1"]
+dev = ["pytest>=7", "pytest-cov>=4", "ruff>=0.4", "build", "tqdm"]
+
+[project.urls]
+Homepage = "https://github.com/opusmorale/audio-arrange"
+Repository = "https://github.com/opusmorale/audio-arrange"
+Issues = "https://github.com/opusmorale/audio-arrange/issues"
+
+[project.scripts]
+audio-arrange = "audio_arrange.cli:main"
+
+[tool.hatch.version]
+path = "src/audio_arrange/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = [tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+exclude = [
+    "/tests",
+    "/benchmarks",
+    "/.github",
+    "/specs",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "E501",  # line-too-long, handled by formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [tool.pytest.ini_options]
+testpaths = [tool.coverage.run]
+source = [tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
